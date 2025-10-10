@@ -1,4 +1,5 @@
 import './globals.css';
+import Link from "next/link";
 
 export const metadata = {
   title: 'XGenTradeWorld',
@@ -12,11 +13,11 @@ export default function RootLayout({ children }) {
         {/* Top nav */}
         <div className="border-b border-white/10">
           <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="/" className="text-lg font-semibold">XGenTradeWorld</a>
+            <a href="/" className="text-lg font-semibold">XGenTradeWorld</Link>
             <nav className="flex gap-6 text-sm text-gray-300">
-              <a href="#">Signals</a>
-              <a href="#">Markets</a>
-              <a href="#">Subscribe</a>
+              <a href="#">Signals</Link>
+              <a href="#">Markets</Link>
+              <a href="#">Subscribe</Link>
             </nav>
           </div>
         </div>
@@ -35,3 +36,5 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
+
+
