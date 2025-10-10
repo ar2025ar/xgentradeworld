@@ -8,7 +8,7 @@ export default function Home() {
 
       <section className="grid md:grid-cols-3 gap-6">
         <div className="md:col-span-2 p-4 border rounded-lg">
-          <h2 className="text-xl font-semibold mb-2">Today's Signals</h2>
+          <h2 className="text-xl font-semibold mb-2">Today’s Signals</h2>
           <ul className="list-disc pl-5 space-y-1">
             <li>BTC/USD — Buy above 63,200</li>
             <li>ETH/USD — Watch 3,100 support</li>
