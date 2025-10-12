@@ -1,30 +1,49 @@
+import NewsTicker from "@/components/NewsTicker";
+import LeftAdPanel from "@/components/LeftAdPanel";
+import TabbedMarkets from "@/components/TabbedMarkets";
+import MarketMoversTable from "@/components/MarketMoversTable";
+import FooterBar from "@/components/FooterBar";
+
 export default function Home() {
   return (
-    <main className="max-w-5xl mx-auto p-6">
-      <header className="py-6 border-b mb-6">
-        <h1 className="text-3xl font-bold">XGenTradeWorld</h1>
-        <p className="text-sm">Signals, news, and market insights.</p>
-      </header>
+    <>
+      <NewsTicker />
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="flex gap-6 mt-6">
+          {/* Left side ad only (sticky) */}
+          <LeftAdPanel />
 
-      <section className="grid md:grid-cols-3 gap-6">
-        <div className="md:col-span-2 p-4 border rounded-lg">
-          <h2 className="text-xl font-semibold mb-2">Today’s Signals</h2>
-          <ul className="list-disc pl-5 space-y-1">
-            <li>BTC/USD — Buy above 63,200</li>
-            <li>ETH/USD — Watch 3,100 support</li>
-            <li>NIO — Momentum turning up</li>
-          </ul>
+          {/* Main content */}
+          <div className="flex-1 space-y-6">
+            {/* Optional hero/summary */}
+            <section className="rounded-xl border border-white/10 p-4">
+              <h2 className="text-lg font-semibold mb-2">Market Summary</h2>
+              <p className="text-sm text-zinc-300">
+                Quick snapshot of major markets. (Replace with live widgets later.)
+              </p>
+            </section>
+
+            {/* Advancers / Decliners */}
+            <MarketMoversTable title="Advancers / Decliners" />
+
+            {/* Tabbed tables including Forex */}
+            <TabbedMarkets />
+
+            {/* News & Analysis placeholder */}
+            <section className="rounded-xl border border-white/10 p-4">
+              <h2 className="text-lg font-semibold mb-2">Latest News & Analysis</h2>
+              <p className="text-sm text-zinc-300">Coming next: RSS/feeds cards.</p>
+            </section>
+
+            {/* Courses / Education CTA */}
+            <section className="rounded-xl border border-white/10 p-4">
+              <h2 className="text-lg font-semibold mb-2">Courses</h2>
+              <p className="text-sm text-zinc-300">Short modules on risk, entries/exits, and discipline.</p>
+            </section>
+          </div>
         </div>
-
-        <aside className="p-4 border rounded-lg">
-          <h3 className="font-semibold mb-2">Subscribe</h3>
-          <form className="flex gap-2">
-            <input className="border p-2 rounded flex-1" placeholder="Email" />
-            <button className="px-4 py-2 rounded bg-black text-white">Join</button>
-          </form>
-          <p className="text-xs mt-2">Get daily buy/sell alerts in your inbox.</p>
-        </aside>
-      </section>
-    </main>
+      </div>
+      <FooterBar />
+    </>
   );
 }
